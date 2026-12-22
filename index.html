@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yuetong Lin's research and projects in efficient machine learning and AI agents.">
+  <meta name="theme-color" content="#fbfbf8">
+  <title>Yuetong Lin · Research &amp; Projects</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfbf8;
+      --ink: #1c2330;
+      --muted: #525d6c;
+      --rule: #dadfdf;
+      --blue: #1d4eb2;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: #12347a; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+    ::selection { background: #dfe9ff; color: #16397e; }
+    .wrap { width: min(914px, calc(100% - 88px)); margin-inline: auto; }
+    .skip { position: absolute; left: 12px; top: 12px; z-index: 1; background: var(--paper); padding: 6px 12px; transform: translateY(-160%); }
+    .skip:focus { transform: translateY(0); }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
+    .wordmark { color: var(--blue); font: 700 24px/1 var(--serif); letter-spacing: -.07em; text-decoration: none; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover, nav a:focus-visible { color: var(--blue); text-decoration: underline; }
+
+    .intro { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(200px, 1fr); align-items: start; gap: 55px; padding-block: 58px 39px; }
+    h1, h2 { font: 400 35px/1.12 var(--serif); letter-spacing: -.042em; }
+    h1 { font-size: clamp(50px, 6.2vw, 80px); }
+    .role { margin-top: 2px; color: var(--blue); font-size: 16px; font-weight: 600; }
+    .bio { max-width: 55ch; margin-top: 16px; }
+    .intro-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; font-size: 14px; font-weight: 600; }
+    .education { border-left: 1px solid var(--rule); padding-left: 24px; margin-top: 13px; }
+    .education h2 { color: var(--muted); margin-bottom: 12px; font: 650 11px/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+    .education dl > div + div { margin-top: 14px; }
+    .education dt { font-weight: 650; font-size: 15px; line-height: 1.35; }
+    .education dd { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 3px; }
+    .education time { font-size: 12px; }
+
+    .section { padding-block: 24px 19px; border-top: 1px solid var(--rule); }
+    .section > h2 { margin-bottom: 9px; }
+    .entries { padding: 0; margin: 0; list-style: none; }
+    .entry { display: grid; grid-template-columns: minmax(0, 1fr) 138px; gap: 16px; padding-block: 14px; }
+    .entry + .entry { border-top: 1px solid #e8eae7; }
+    .entry h3 { font-size: 17px; font-weight: 675; letter-spacing: -.014em; line-height: 1.33; }
+    .entry-context { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .entry-date { color: var(--muted); text-align: right; font-size: 13px; white-space: nowrap; }
+    .entry-description { margin-top: 7px; max-width: 71ch; font-size: 15px; }
+    .entry-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 16px; margin-top: 6px; font-size: 13px; font-weight: 600; }
+    .entry-actions:has(details[open]) { display: block; }
+    .entry-actions details[open] { margin-top: 5px; }
+    summary { width: fit-content; cursor: pointer; color: var(--blue); }
+    summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+    details p { max-width: 71ch; margin: 6px 0 0; color: var(--muted); font-weight: 400; line-height: 1.6; }
+    .additional p { max-width: 72ch; margin-top: 7px; font-size: 15px; }
+    .contact { padding-bottom: 32px; }
+    .site-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 15px; }
+
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 48px); }
+      .intro { gap: 22px; padding-block: 43px 31px; }
+      .education { padding-left: 16px; }
+    }
+    @media (max-width: 570px) {
+      .wrap { width: calc(100% - 36px); }
+      .header-inner { min-height: 53px; gap: 12px; }
+      nav { gap: 14px; }
+      nav a { font-size: 13px; }
+      .intro { grid-template-columns: 1fr; gap: 22px; padding-block: 32px 28px; }
+      .education { margin: 0; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+      .entry-date { text-align: left; grid-row: 1; font-size: 12px; }
+      .section { padding-block: 21px 15px; }
+      h2 { font-size: 30px; }
+      .contact { padding-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Yuetong Lin, back to top">YL</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" id="about" aria-labelledby="name">
+      <div>
+        <h1 id="name">Yuetong Lin</h1>
+        <p class="role">M.S. in Artificial Intelligence · Columbia University</p>
+        <p class="bio">My background is in mathematics, and I work on machine learning and AI agents. I’m interested in making models more efficient to train and run, and in building agents that can reliably use tools to complete multi-step tasks.</p>
+        <div class="intro-links">
+          <a href="mailto:manclyl1n@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          <a href="#research">Research <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <dl>
+          <div>
+            <dt>Columbia University</dt>
+            <dd>M.S. in Artificial Intelligence</dd>
+            <dd><time datetime="2026-08">Aug 2026</time> – <time datetime="2027-12">Dec 2027</time></dd>
+          </div>
+          <div>
+            <dt>Imperial College London</dt>
+            <dd>B.Sc. Mathematics · First Class Honours</dd>
+            <dd><time datetime="2023-09">Sep 2023</time> – <time datetime="2026-06">Jun 2026</time></dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <h3>Efficient Time-Series Language Model</h3>
+            <p class="entry-context">IBM-mentored project · Dr. Dhaval Patel, IBM Research</p>
+            <p class="entry-description">Co-developed a level bypass to preserve sensor information in OpenTSLM. The fine-tuned model reached <strong>98.25% exact match</strong> on 3,362 held-out questions derived from EngineMT-QA.</p>
+            <div class="entry-actions">
+              <a href="https://github.com/bowenwan6/efficient-tslm">Code <span aria-hidden="true">↗</span></a>
+              <details>
+                <summary>Results and benchmarks</summary>
+                <p>The level bypass improved accuracy from 69.4% to 98.0% on unseen engines and from 21.1% to 96.8% under large sensor shifts. In single-window H200 benchmarks, training optimizations reduced peak reserved GPU memory from 125.7 to 4.0 GiB and step time from 654 to 203 ms.</p>
+              </details>
+            </div>
+          </div>
+          <p class="entry-date">Sep–Dec 2025</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Energy-Driven Modularity in Neural Networks</h3>
+            <p class="entry-context">Imperial College London · Dr. Dan F. M. Goodman and Prof. Nick Jones</p>
+            <p class="entry-description">Studied how learned energy allocation affects specialization in a two-path neural network. Path-ablation experiments showed that the two paths specialized in MNIST and KMNIST respectively.</p>
+          </div>
+          <p class="entry-date">Jun–Sep 2025</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Random Measures and Generative Models</h3>
+            <p class="entry-context">Imperial College London · Dr. Riccardo Passeggeri</p>
+            <p class="entry-description">Explored links between random measures and generative models and evaluated LDA and HDP-LDA on 20 Newsgroups. The team earned the <strong>Winton Capital Second Year Project Prize</strong> in October 2025.</p>
+          </div>
+          <p class="entry-date">May–Jun 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <h3>Globex · Cross-Border Shopping Agent</h3>
+            <p class="entry-context">Independent project</p>
+            <p class="entry-description">Built a conversational agent that compares listings across platforms and remembers shopping preferences. Loop detection and recovery improved task completion from <strong>71% to 89%</strong>.</p>
+            <div class="entry-actions">
+              <details>
+                <summary>Implementation details</summary>
+                <p>Used a supervisor–worker architecture and reduced response time for complex tasks by 65%. Conversation compression reduced token use by 30% beyond ten turns. Cross-session memory supported preference retrieval and deletion and achieved a 72% hit rate.</p>
+              </details>
+            </div>
+          </div>
+          <p class="entry-date">Apr 2026–Present</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Pokémon TCG Game AI</h3>
+            <p class="entry-context">Kaggle competition · PyTorch, Rust, CUDA, ONNX Runtime</p>
+            <p class="entry-description">Built a policy network that scores variable sets of legal actions. A deck specialist fine-tuned with PPO improved its opponent-pool weighted score from <strong>53.1% to 75.0%</strong>.</p>
+            <div class="entry-actions">
+              <details>
+                <summary>Throughput benchmark</summary>
+                <p>Rust rollout workers with shared CUDA and ONNX Runtime inference reached 11.1K decisions per second and 2.24× the collection throughput of compiled PyTorch in a matched 48-shard benchmark.</p>
+              </details>
+            </div>
+          </div>
+          <p class="entry-date">Jun–Aug 2026</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Physiological Signal Anomaly Detection</h3>
+            <p class="entry-context">IBM Datathon · 48-hour hackathon</p>
+            <p class="entry-description">Led work on detecting anomalies in ECG and PPG signals with empirical mode decomposition and an LSTM. In cross-validation, the pipeline reduced target loss by 10% against the baseline.</p>
+          </div>
+          <p class="entry-date">Dec 2025</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Solar Panel Digital Twin</h3>
+            <p class="entry-context">Powerverse</p>
+            <p class="entry-description">Engineered features from solar generation traces and trained a decision tree to infer panel orientation from one day of data.</p>
+          </div>
+          <p class="entry-date">Nov 2024–Jan 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">Selected coursework</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div>
+            <h3>Asteroid Diameter Prediction &amp; Classification</h3>
+            <p class="entry-description">Implemented ML models from scratch in NumPy. Polynomial kernel ridge regression reached R² ≈ 0.95 for diameter prediction, while boosted MLPs reached 95.63% classification accuracy.</p>
+          </div>
+          <p class="entry-date">Jan–Feb 2026</p>
+        </li>
+        <li class="entry">
+          <div>
+            <h3>Neural Time-Series Analysis</h3>
+            <p class="entry-description">Trained a 1D CNN on 3,200 neural recordings across 40 channels and implemented NMF and NMTF for dimensionality reduction.</p>
+          </div>
+          <p class="entry-date">May–Jun 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section additional contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>For research and project collaborations, email me at <a href="mailto:manclyl1n@gmail.com">manclyl1n@gmail.com</a>.</p>
+      <p>Outside research, I enjoy playing bass, ballet, drawing, and table tennis.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Yuetong Lin</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
